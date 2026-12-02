@@ -122,6 +122,20 @@ namespace Presouvacka
             return TryMoveTile(source);
         }
 
+         ///Posune kámen v daném směru do prázdného pole (pro klávesnici).
+        public bool TryMove(Direction direction)
+        {
+            Position source = direction switch
+            {
+                Direction.Up => new Position(EmptyPosition.Row + 1, EmptyPosition.Col),
+                Direction.Down => new Position(EmptyPosition.Row - 1, EmptyPosition.Col),
+                Direction.Left => new Position(EmptyPosition.Row, EmptyPosition.Col + 1),
+                Direction.Right => new Position(EmptyPosition.Row, EmptyPosition.Col - 1),
+                _ => throw new ArgumentOutOfRangeException(nameof(direction))
+            };
+
+            return TryMoveTile(source);
+        }
         ///Je deska složená (1, 2, 3 ... a prázdné pole na konci)?
         public bool IsSolved
         {
